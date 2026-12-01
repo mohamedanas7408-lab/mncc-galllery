@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery | MNCC GALLERY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="page-banner-title gold-gradient-text">MNCC Photo Gallery</h1>
+        <p class="page-banner-tamil tamil-title" lang="ta"><span class="english-brand" lang="en">MNCC</span> புகைப்படக் காட்சியகம்</p>
+        <p class="page-banner-desc">
+          All MNCC Boys Cricket Club photos together in one place. Click any photo to view full size and details.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="mode-banner-slot"></div>
+
+        <div class="gallery-toolbar">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span id="photo-count" style="font-size: 0.95rem; color: var(--gold-light); font-weight: 700;">0 photos</span>
+          </div>
+
+          <div class="search-box">
+            <input id="gallery-search" type="search" placeholder="Search photos by title or caption..." aria-label="Search gallery photos" />
+          </div>
+        </div>
+
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from './js/common.js';
+    import { initGalleryView } from './js/gallery.js';
+
+    initLayout('gallery.html');
+    initGalleryView();
+  </script>
+</body>
+</html>

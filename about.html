@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | MNCC GALLERY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="page-banner-title gold-gradient-text">About MNCC Boys Cricket Club</h1>
+        <p class="page-banner-tamil tamil-title" lang="ta"><span class="english-brand" lang="en">MNCC</span> புகைப்படக் காட்சியகம்</p>
+        <p class="page-banner-desc">
+          Our Team | Our Pride | Our Memories &mdash; MNCC GALLERY &ndash; Every Victory is a Memory!
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="panel-card">
+            <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 18px;">
+              <img class="mncc-logo-img" src="images/mncc-logo.webp" alt="MNCC Boys Cricket Club Logo" style="width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--gold-primary); object-fit: cover;" />
+              <div>
+                <h2 class="section-title" style="font-size: 1.35rem;">MNCC BOYS CRICKET CLUB</h2>
+                <p style="color: var(--gold-light); font-weight: 600; font-size: 0.9rem;">Black &amp; Gold Brotherhood</p>
+              </div>
+            </div>
+            <p style="color: var(--text-silver); margin-bottom: 14px;">
+              <strong>MNCC GALLERY</strong> is the official digital photo archive of <strong>MNCC BOYS CRICKET CLUB</strong>, preserving our proudest victories, team moments, and matchday memories in one place.
+            </p>
+            <p style="color: var(--text-silver); margin-bottom: 20px;">
+              Every supporter and player can browse the full photo gallery freely, while club administrators keep the collection authentic and curated through secure admin uploads.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a class="btn btn-gold" href="gallery.html">View All Photos</a>
+              <a class="btn btn-outline" href="upload.html">Admin Upload</a>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="section-title" style="font-size: 1.3rem;">Gallery Features</h2>
+            <ul class="feature-list">
+              <li><strong>One Unified Gallery:</strong> All club photos displayed together with instant search and lightbox viewing.</li>
+              <li><strong>Admin-Only Upload:</strong> Protected by Firebase Authentication so only club admins can add or delete photos.</li>
+              <li><strong>All-in-One Batch Upload:</strong> Admins can select and upload multiple photos together with no file size limit.</li>
+              <li><strong>Public Viewing:</strong> Open for everyone to explore on mobile or desktop without signing in.</li>
+              <li><strong>Firebase Powered:</strong> Built for Firebase Auth, Storage, Cloud Firestore, and Hosting.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from './js/common.js';
+
+    initLayout('about.html');
+  </script>
+</body>
+</html>

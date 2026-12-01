@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNCC GALLERY | MNCC Boys Cricket Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-badge">Official Club Gallery &bull; All Photos</span>
+          <h1 class="hero-title gold-gradient-text">MNCC GALLERY</h1>
+          <h2 class="hero-tamil-subtitle tamil-title" lang="ta"><span class="english-brand" lang="en">MNCC</span> புகைப்படக் காட்சியகம்</h2>
+          <p class="hero-tagline">Our Team | Our Pride | Our Memories</p>
+          <p class="hero-desc">
+            The official photo gallery of <strong>MNCC BOYS CRICKET CLUB</strong>.
+            All uploaded club photos are showcased right here on the home page — open for everyone to view, uploaded by club admins.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#home-showcase">View Home Showcase</a>
+            <a class="btn btn-outline" href="upload.html">Admin Upload</a>
+          </div>
+        </div>
+
+        <aside class="hero-crest-card">
+          <img class="hero-crest-img mncc-logo-img" src="images/mncc-logo.webp" alt="MNCC Boys Cricket Club Crest" />
+          <div class="hero-crest-club">MNCC BOYS CRICKET CLUB</div>
+          <p class="hero-crest-motto">MNCC GALLERY – Every Victory is a Memory!</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="stat-total" class="stat-value">0</div>
+          <div class="stat-label">All Club Photos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Open</div>
+          <div class="stat-label">Public Viewing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Admin</div>
+          <div class="stat-label">Verified Uploads</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">HD</div>
+          <div class="stat-label">No Size Limit</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="home-showcase" class="section">
+      <div class="container">
+        <div id="mode-banner-slot"></div>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Home Photo Showcase</h2>
+            <p class="section-subtitle">Every uploaded MNCC Boys Cricket Club photo showcased right here.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="gallery.html">Open Searchable Gallery &rarr;</a>
+        </div>
+
+        <div id="home-spotlight"></div>
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from './js/common.js';
+    import { initGalleryView } from './js/gallery.js';
+
+    initLayout('index.html');
+    initGalleryView();
+  </script>
+</body>
+</html>
