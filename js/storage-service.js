@@ -33,7 +33,7 @@ async function getFirebaseServices() {
       const [
         { initializeApp },
         { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged },
-        { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp },
+        { getFirestore, collection, addDoc, getDocs, onSnapshot, deleteDoc, doc, query, orderBy, serverTimestamp },
         { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject }
       ] = await Promise.all([
         import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
@@ -56,6 +56,7 @@ async function getFirebaseServices() {
         collection,
         addDoc,
         getDocs,
+        onSnapshot,
         deleteDoc,
         doc,
         query,
@@ -237,6 +238,34 @@ export async function fetchPhotos() {
   });
 
   return items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+export async function subscribePhotos(onData, onError) {
+  const fb = await getFirebaseServices();
+
+  if (fb) {
+    const photosCol = fb.collection(fb.db, 'photos');
+    const q = fb.query(photosCol, fb.orderBy('createdAt', 'desc'));
+    return fb.onSnapshot(
+      q,
+      (snapshot) => {
+        const docs = snapshot.docs.map((item) => ({
+          id: item.id,
+          ...item.data()
+        }));
+        onData(docs);
+      },
+      (err) => onError?.(err)
+    );
+  }
+
+  try {
+    const items = await fetchPhotos();
+    onData(items);
+  } catch (err) {
+    onError?.(err);
+  }
+  return () => {};
 }
 
 async function uploadSingleRecord(fb, { file, photoTitle, cleanDesc, cleanUploader }, onFileProgress) {

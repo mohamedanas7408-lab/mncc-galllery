@@ -5,7 +5,7 @@
 
 import { escapeHtml, formatDate, openLightbox } from './common.js';
 import { isFirebaseConfigured } from './firebase-config.js';
-import { deletePhoto, fetchPhotos, onAdminAuthChange } from './storage-service.js';
+import { deletePhoto, onAdminAuthChange, subscribePhotos } from './storage-service.js';
 
 export function renderModeBanner(containerId = 'mode-banner-slot') {
   const slot = document.getElementById(containerId);
@@ -239,18 +239,21 @@ export async function initGalleryView({ limit = 0 } = {}) {
     if (allPhotos.length) applyFilters();
   });
 
-  try {
-    allPhotos = await fetchPhotos();
-    if (statTotalEl) statTotalEl.textContent = String(allPhotos.length);
-    applyFilters();
-  } catch (err) {
-    console.error('Failed to load photos:', err);
-    gridEl.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-state-icon">⚠️</div>
-        <h3>Could Not Load Photos</h3>
-        <p>${escapeHtml(err.message || 'Please check your Firebase configuration and internet connection.')}</p>
-      </div>
-    `;
-  }
+  await subscribePhotos(
+    (photos) => {
+      allPhotos = photos;
+      if (statTotalEl) statTotalEl.textContent = String(allPhotos.length);
+      applyFilters();
+    },
+    (err) => {
+      console.error('Failed to load photos:', err);
+      gridEl.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">⚠️</div>
+          <h3>Could Not Load Photos</h3>
+          <p>${escapeHtml(err.message || 'Please check your Firebase configuration and internet connection.')}</p>
+        </div>
+      `;
+    }
+  );
 }
