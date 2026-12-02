@@ -1,32 +1,11 @@
 /**
- * Unified gallery rendering, home page spotlight showcase, search,
- * lightbox, and admin delete support for MNCC GALLERY.
+ * Gallery rendering, home page spotlight showcase, search, and lightbox for MNCC GALLERY.
  */
 
 import { escapeHtml, formatDate, openLightbox } from './common.js';
-import { isFirebaseConfigured } from './firebase-config.js';
-import { deletePhoto, onAdminAuthChange, subscribePhotos } from './storage-service.js';
+import { GALLERY_PHOTOS } from './photos.js';
 
-export function renderModeBanner(containerId = 'mode-banner-slot') {
-  const slot = document.getElementById(containerId);
-  if (!slot) return;
-
-  if (isFirebaseConfigured()) {
-    slot.innerHTML = '';
-    return;
-  }
-
-  slot.innerHTML = `
-    <div class="mode-banner" role="status">
-      <span>
-        <strong>Local Preview Mode:</strong> Photos uploaded here are stored in this browser and showcased on the Home Page. Add your Firebase keys in <code>js/firebase-config.js</code> for live cloud storage.
-      </span>
-      <a class="btn btn-outline btn-sm" href="upload.html">Admin Upload</a>
-    </div>
-  `;
-}
-
-function renderSpotlight(container, photos, { isAdmin, onDelete }) {
+function renderSpotlight(container, photos) {
   if (!container) return;
 
   if (!photos.length) {
@@ -51,7 +30,7 @@ function renderSpotlight(container, photos, { isAdmin, onDelete }) {
           </div>
           <div>
             <div class="spotlight-meta">
-              <span id="spotlight-uploader"></span>
+              <span>MNCC Boys Cricket Club</span>
               <span id="spotlight-date"></span>
             </div>
             <button id="spotlight-open-btn" type="button" class="btn btn-gold btn-sm" style="width: 100%; margin-top: 12px;">View Full Photo</button>
@@ -65,7 +44,6 @@ function renderSpotlight(container, photos, { isAdmin, onDelete }) {
   const imgEl = container.querySelector('#spotlight-img');
   const titleEl = container.querySelector('#spotlight-title');
   const descEl = container.querySelector('#spotlight-desc');
-  const uploaderEl = container.querySelector('#spotlight-uploader');
   const dateEl = container.querySelector('#spotlight-date');
   const stageEl = container.querySelector('#spotlight-stage');
   const openBtn = container.querySelector('#spotlight-open-btn');
@@ -93,8 +71,7 @@ function renderSpotlight(container, photos, { isAdmin, onDelete }) {
     imgEl.alt = photo.title || 'MNCC Showcase Photo';
     titleEl.textContent = photo.title || 'MNCC Memory';
     descEl.textContent = photo.description || 'MNCC Boys Cricket Club memory.';
-    uploaderEl.textContent = `By ${photo.uploaderName || 'MNCC Admin'}`;
-    dateEl.textContent = formatDate(photo.createdAt);
+    dateEl.textContent = formatDate(photo.date || photo.createdAt);
 
     if (thumbsWrap) {
       thumbsWrap.querySelectorAll('.spotlight-thumb-btn').forEach((btn, idx) => {
@@ -105,7 +82,7 @@ function renderSpotlight(container, photos, { isAdmin, onDelete }) {
 
   const openCurrent = () => {
     const photo = photos[activeIndex];
-    if (photo) openLightbox(photo, { isAdmin, onDelete });
+    if (photo) openLightbox(photo);
   };
 
   stageEl.addEventListener('click', (e) => {
@@ -135,7 +112,7 @@ function renderSpotlight(container, photos, { isAdmin, onDelete }) {
   updateSpotlight();
 }
 
-function createPhotoCard(photo, { isAdmin, onDelete }) {
+function createPhotoCard(photo) {
   const card = document.createElement('article');
   card.className = 'photo-card';
   card.tabIndex = 0;
@@ -150,13 +127,13 @@ function createPhotoCard(photo, { isAdmin, onDelete }) {
       <h3 class="photo-card-title">${escapeHtml(photo.title || 'MNCC Memory')}</h3>
       <p class="photo-card-desc">${escapeHtml(photo.description || 'MNCC Boys Cricket Club memory.')}</p>
       <div class="photo-card-meta">
-        <span>By ${escapeHtml(photo.uploaderName || 'MNCC Admin')}</span>
-        <span>${escapeHtml(formatDate(photo.createdAt))}</span>
+        <span>MNCC Boys Cricket Club</span>
+        <span>${escapeHtml(formatDate(photo.date || photo.createdAt))}</span>
       </div>
     </div>
   `;
 
-  const open = () => openLightbox(photo, { isAdmin, onDelete });
+  const open = () => openLightbox(photo);
   card.addEventListener('click', open);
   card.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -168,46 +145,36 @@ function createPhotoCard(photo, { isAdmin, onDelete }) {
   return card;
 }
 
-function renderPhotoGrid(gridEl, photos, { isAdmin, onDelete }) {
+function renderPhotoGrid(gridEl, photos) {
   gridEl.innerHTML = '';
 
   if (!photos.length) {
     gridEl.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">🏏</div>
-        <h3>No Photos in MNCC Gallery Yet</h3>
-        <p>Photos uploaded by the admin will be showcased right here on the home page for everyone to view.</p>
-        <a class="btn btn-gold" href="upload.html">Admin Upload</a>
+        <h3>Club Photos Coming Soon</h3>
+        <p>MNCC Boys Cricket Club memories will appear right here for everyone to view.</p>
       </div>
     `;
     return;
   }
 
   const fragment = document.createDocumentFragment();
-  photos.forEach((photo) => fragment.appendChild(createPhotoCard(photo, { isAdmin, onDelete })));
+  photos.forEach((photo) => fragment.appendChild(createPhotoCard(photo)));
   gridEl.appendChild(fragment);
 }
 
-export async function initGalleryView({ limit = 0 } = {}) {
+export function initGalleryView({ limit = 0 } = {}) {
   const spotlightEl = document.getElementById('home-spotlight');
   const gridEl = document.getElementById('photo-grid');
   const searchInput = document.getElementById('gallery-search');
   const countEl = document.getElementById('photo-count');
   const statTotalEl = document.getElementById('stat-total');
 
-  renderModeBanner();
-
   if (!gridEl) return;
 
-  let allPhotos = [];
-  let isAdmin = false;
-
-  const handleDelete = async (photo) => {
-    await deletePhoto(photo);
-    allPhotos = allPhotos.filter((item) => item.id !== photo.id);
-    if (statTotalEl) statTotalEl.textContent = String(allPhotos.length);
-    applyFilters();
-  };
+  const allPhotos = [...GALLERY_PHOTOS];
+  if (statTotalEl) statTotalEl.textContent = String(allPhotos.length);
 
   const applyFilters = () => {
     const queryText = (searchInput?.value || '').trim().toLowerCase();
@@ -215,7 +182,7 @@ export async function initGalleryView({ limit = 0 } = {}) {
 
     if (queryText) {
       filtered = filtered.filter((p) => {
-        const hay = `${p.title || ''} ${p.description || ''} ${p.uploaderName || ''}`.toLowerCase();
+        const hay = `${p.title || ''} ${p.description || ''}`.toLowerCase();
         return hay.includes(queryText);
       });
     }
@@ -228,32 +195,10 @@ export async function initGalleryView({ limit = 0 } = {}) {
       countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'photo' : 'photos'}`;
     }
 
-    renderSpotlight(spotlightEl, allPhotos, { isAdmin, onDelete: handleDelete });
-    renderPhotoGrid(gridEl, filtered, { isAdmin, onDelete: handleDelete });
+    renderSpotlight(spotlightEl, allPhotos);
+    renderPhotoGrid(gridEl, filtered);
   };
 
   searchInput?.addEventListener('input', applyFilters);
-
-  onAdminAuthChange((user) => {
-    isAdmin = Boolean(user);
-    if (allPhotos.length) applyFilters();
-  });
-
-  await subscribePhotos(
-    (photos) => {
-      allPhotos = photos;
-      if (statTotalEl) statTotalEl.textContent = String(allPhotos.length);
-      applyFilters();
-    },
-    (err) => {
-      console.error('Failed to load photos:', err);
-      gridEl.innerHTML = `
-        <div class="empty-state">
-          <div class="empty-state-icon">⚠️</div>
-          <h3>Could Not Load Photos</h3>
-          <p>${escapeHtml(err.message || 'Please check your Firebase configuration and internet connection.')}</p>
-        </div>
-      `;
-    }
-  );
+  applyFilters();
 }

@@ -5,7 +5,6 @@
 export const NAV_ITEMS = [
   { href: 'index.html', label: 'Home' },
   { href: 'gallery.html', label: 'Photo Gallery' },
-  { href: 'upload.html', label: 'Admin Upload', isUpload: true },
   { href: 'about.html', label: 'About Us' }
 ];
 
@@ -49,9 +48,9 @@ export function escapeHtml(str) {
 }
 
 export function formatDate(value) {
-  if (!value) return 'Just now';
-  const date = typeof value?.toDate === 'function' ? value.toDate() : new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Recent';
+  if (!value) return 'Club Archive';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleDateString('en-IN', {
     year: 'numeric',
     month: 'short',
@@ -64,7 +63,6 @@ export function initLayout(activeHref) {
   if (headerSlot) {
     const linksHtml = NAV_ITEMS.map((item) => {
       const classes = ['nav-link'];
-      if (item.isUpload) classes.push('nav-upload');
       if (item.href === activeHref) classes.push('active');
       return `<a class="${classes.join(' ')}" href="${item.href}">${escapeHtml(item.label)}</a>`;
     }).join('');
@@ -117,15 +115,14 @@ export function initLayout(activeHref) {
             </ul>
           </div>
           <div>
-            <h3 class="footer-title">Club Administration</h3>
-            <ul class="footer-links">
-              <li><a href="upload.html">Admin Upload</a></li>
-            </ul>
+            <h3 class="footer-title">Club Info</h3>
+            <p class="footer-text">MNCC BOYS CRICKET CLUB</p>
+            <p class="footer-text" style="margin-top: 6px;">Public Photo Showcase</p>
           </div>
         </div>
         <div class="footer-bottom">
           <span>&copy; ${new Date().getFullYear()} MNCC BOYS CRICKET CLUB. All rights reserved.</span>
-          <span>Public Photo Gallery &bull; Admin Upload Only</span>
+          <span>Public Photo Gallery &bull; Mobile &amp; Desktop Ready</span>
         </div>
       </div>
     `;
@@ -154,11 +151,7 @@ export function ensureLightbox() {
         <h2 id="lightbox-title" class="lightbox-title"></h2>
         <p id="lightbox-desc" class="lightbox-desc"></p>
         <div class="lightbox-meta">
-          <span id="lightbox-uploader"></span>
           <span id="lightbox-date"></span>
-        </div>
-        <div id="lightbox-admin-actions" style="display: none; margin-top: 8px;">
-          <button id="lightbox-delete-btn" class="btn btn-outline btn-sm" type="button" style="border-color: var(--danger); color: var(--danger); width: 100%;">Delete Photo (Admin)</button>
         </div>
       </div>
     </div>
@@ -179,37 +172,12 @@ export function ensureLightbox() {
   return modal;
 }
 
-export function openLightbox(photo, { isAdmin = false, onDelete = null } = {}) {
+export function openLightbox(photo) {
   const modal = ensureLightbox();
   modal.querySelector('#lightbox-img').src = photo.imageUrl;
   modal.querySelector('#lightbox-img').alt = photo.title || 'MNCC Photo';
   modal.querySelector('#lightbox-title').textContent = photo.title || 'MNCC Memory';
   modal.querySelector('#lightbox-desc').textContent = photo.description || 'MNCC Boys Cricket Club memory.';
-  modal.querySelector('#lightbox-uploader').textContent = `Uploaded by: ${photo.uploaderName || 'MNCC Admin'}`;
-  modal.querySelector('#lightbox-date').textContent = `Uploaded: ${formatDate(photo.createdAt)}`;
-
-  const adminWrap = modal.querySelector('#lightbox-admin-actions');
-  const deleteBtn = modal.querySelector('#lightbox-delete-btn');
-  if (isAdmin && typeof onDelete === 'function') {
-    adminWrap.style.display = 'block';
-    deleteBtn.disabled = false;
-    deleteBtn.textContent = 'Delete Photo (Admin)';
-    deleteBtn.onclick = async () => {
-      deleteBtn.disabled = true;
-      deleteBtn.textContent = 'Deleting...';
-      try {
-        await onDelete(photo);
-        modal.classList.remove('open');
-      } catch (err) {
-        alert(err.message || 'Failed to delete photo.');
-        deleteBtn.disabled = false;
-        deleteBtn.textContent = 'Delete Photo (Admin)';
-      }
-    };
-  } else {
-    adminWrap.style.display = 'none';
-    deleteBtn.onclick = null;
-  }
-
+  modal.querySelector('#lightbox-date').textContent = formatDate(photo.date || photo.createdAt);
   modal.classList.add('open');
 }
