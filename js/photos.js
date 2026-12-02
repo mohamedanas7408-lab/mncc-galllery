@@ -3,6 +3,9 @@
  * All images in images/gallery/ are showcased automatically on Home & Photo Gallery.
  */
 export const GALLERY_PHOTOS = [
+  { id: 'mncc-39', title: 'MNCC Honor & Award Moment #01', description: 'MNCC Boys Cricket Club award presentation and shawl honor.', imageUrl: 'images/gallery/mncc-39.jpg', date: '2026-12-02' },
+  { id: 'mncc-40', title: 'MNCC Honor & Award Moment #02', description: 'MNCC Boys Cricket Club award presentation and shawl honor.', imageUrl: 'images/gallery/mncc-40.jpg', date: '2026-12-02' },
+  { id: 'mncc-41', title: 'MNCC Honor & Award Moment #03', description: 'MNCC Boys Cricket Club award presentation and shawl honor.', imageUrl: 'images/gallery/mncc-41.jpg', date: '2026-12-02' },
   { id: 'mncc-01', title: 'MNCC Club Memory #01', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-01.jpeg', date: '2026-11-30' },
   { id: 'mncc-02', title: 'MNCC Club Memory #02', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-02.jpeg', date: '2026-11-30' },
   { id: 'mncc-03', title: 'MNCC Club Memory #03', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-03.jpeg', date: '2026-11-30' },
