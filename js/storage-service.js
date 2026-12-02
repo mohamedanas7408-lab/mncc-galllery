@@ -116,8 +116,10 @@ export async function signInAdmin(usernameOrEmail, password) {
     return cred.user;
   }
 
-  // Local Preview Mode admin verification
-  if (cleanUser.toLowerCase() !== ADMIN_USERNAME || syncHashPair(cleanPass) !== ADMIN_PASSWORD_DIGEST) {
+  // Local Preview Mode admin verification (accepts username or @mncc.local email)
+  const normalizedUser = cleanUser.toLowerCase();
+  const validUser = normalizedUser === ADMIN_USERNAME || normalizedUser === `${ADMIN_USERNAME}@mncc.local`;
+  if (!validUser || syncHashPair(cleanPass) !== ADMIN_PASSWORD_DIGEST) {
     throw new Error('Invalid admin username or password.');
   }
 
