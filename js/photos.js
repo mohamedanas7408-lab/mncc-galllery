@@ -1,15 +1,44 @@
 /**
  * Static photo list for MNCC GALLERY.
- * Add image files to images/gallery/ and list them here so everyone on
- * PC and mobile sees them live.
- *
- * Example entry:
- * {
- *   id: 'match-01',
- *   title: 'Sunday League Champions 2026',
- *   description: 'MNCC Boys Cricket Club victory celebration.',
- *   imageUrl: 'images/gallery/match-01.jpg',
- *   date: '2026-12-02'
- * }
+ * All images in images/gallery/ are showcased automatically on Home & Photo Gallery.
  */
-export const GALLERY_PHOTOS = [];
+export const GALLERY_PHOTOS = [
+  { id: 'mncc-01', title: 'MNCC Club Memory #01', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-01.jpeg', date: '2026-11-30' },
+  { id: 'mncc-02', title: 'MNCC Club Memory #02', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-02.jpeg', date: '2026-11-30' },
+  { id: 'mncc-03', title: 'MNCC Club Memory #03', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-03.jpeg', date: '2026-11-30' },
+  { id: 'mncc-04', title: 'MNCC Club Memory #04', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-04.jpeg', date: '2026-11-30' },
+  { id: 'mncc-05', title: 'MNCC Club Memory #05', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-05.jpeg', date: '2026-11-30' },
+  { id: 'mncc-06', title: 'MNCC Club Memory #06', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-06.jpeg', date: '2026-11-30' },
+  { id: 'mncc-07', title: 'MNCC Club Memory #07', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-07.jpeg', date: '2026-11-30' },
+  { id: 'mncc-08', title: 'MNCC Club Memory #08', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-08.jpeg', date: '2026-11-30' },
+  { id: 'mncc-09', title: 'MNCC Club Memory #09', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-09.jpeg', date: '2026-11-30' },
+  { id: 'mncc-10', title: 'MNCC Club Memory #10', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-10.jpeg', date: '2026-11-30' },
+  { id: 'mncc-11', title: 'MNCC Club Memory #11', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-11.jpeg', date: '2026-11-30' },
+  { id: 'mncc-12', title: 'MNCC Club Memory #12', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-12.jpeg', date: '2026-11-30' },
+  { id: 'mncc-13', title: 'MNCC Club Memory #13', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-13.jpeg', date: '2026-11-30' },
+  { id: 'mncc-14', title: 'MNCC Club Memory #14', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-14.jpeg', date: '2026-11-30' },
+  { id: 'mncc-15', title: 'MNCC Club Memory #15', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-15.jpeg', date: '2026-11-30' },
+  { id: 'mncc-16', title: 'MNCC Club Memory #16', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-16.jpeg', date: '2026-11-30' },
+  { id: 'mncc-17', title: 'MNCC Club Memory #17', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-17.jpeg', date: '2026-11-30' },
+  { id: 'mncc-18', title: 'MNCC Club Memory #18', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-18.jpeg', date: '2026-11-30' },
+  { id: 'mncc-19', title: 'MNCC Club Memory #19', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-19.jpeg', date: '2026-11-30' },
+  { id: 'mncc-20', title: 'MNCC Club Memory #20', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-20.jpeg', date: '2026-11-30' },
+  { id: 'mncc-21', title: 'MNCC Club Memory #21', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-21.jpeg', date: '2026-11-30' },
+  { id: 'mncc-22', title: 'MNCC Club Memory #22', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-22.jpeg', date: '2026-11-30' },
+  { id: 'mncc-23', title: 'MNCC Club Memory #23', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-23.jpeg', date: '2026-11-30' },
+  { id: 'mncc-24', title: 'MNCC Club Memory #24', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-24.jpeg', date: '2026-11-30' },
+  { id: 'mncc-25', title: 'MNCC Club Memory #25', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-25.jpeg', date: '2026-11-30' },
+  { id: 'mncc-26', title: 'MNCC Club Memory #26', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-26.jpeg', date: '2026-11-30' },
+  { id: 'mncc-27', title: 'MNCC Club Memory #27', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-27.jpeg', date: '2026-11-30' },
+  { id: 'mncc-28', title: 'MNCC Club Memory #28', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-28.jpeg', date: '2026-11-30' },
+  { id: 'mncc-29', title: 'MNCC Club Memory #29', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-29.jpeg', date: '2026-11-30' },
+  { id: 'mncc-30', title: 'MNCC Club Memory #30', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-30.jpeg', date: '2026-11-30' },
+  { id: 'mncc-31', title: 'MNCC Club Memory #31', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-31.jpeg', date: '2026-11-30' },
+  { id: 'mncc-32', title: 'MNCC Club Memory #32', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-32.jpeg', date: '2026-11-30' },
+  { id: 'mncc-33', title: 'MNCC Club Memory #33', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-33.jpeg', date: '2026-11-30' },
+  { id: 'mncc-34', title: 'MNCC Club Memory #34', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-34.jpeg', date: '2026-11-30' },
+  { id: 'mncc-35', title: 'MNCC Club Memory #35', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-35.jpeg', date: '2026-11-30' },
+  { id: 'mncc-36', title: 'MNCC Club Memory #36', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-36.jpeg', date: '2026-11-30' },
+  { id: 'mncc-37', title: 'MNCC Club Memory #37', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-37.jpeg', date: '2026-11-30' },
+  { id: 'mncc-38', title: 'MNCC Club Memory #38', description: 'MNCC Boys Cricket Club official gallery photo.', imageUrl: 'images/gallery/mncc-38.jpeg', date: '2026-11-30' }
+];
